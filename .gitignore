@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+*.env
+*.key
+*.pem
+credentials.json
+
+# Private workspace: environments, models, data, results and keys
+english/work
+
+# Face videos and recordings (never commit people's recordings)
+english/clips_whisper/
+english/clips_normal/
+english/share/
+*.mp4
+*.mov
+*.MP4
+*.webm
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.flac
+
+# Datasets, caches, local results
+mandarin/data/
+mandarin/outputs/*
+!mandarin/outputs/whisper_lora_small/
+!mandarin/outputs/av_transcription_full.pt
+!mandarin/outputs/evaluation/
+mandarin/.analysis_cache/
+mandarin/.video_preview_cache/
+*.db
+*.zip
+*.tgz
+*.tar.gz
+
+# System
+.DS_Store
+*.log
+!mandarin/outputs/evaluation/*.log

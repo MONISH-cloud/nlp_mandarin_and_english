@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Python syntax
+        run: python -m compileall -q studio english/w2n mandarin
+      - name: Shell syntax
+        run: for f in start.sh english/run english/*.sh mandarin/setup_mac.sh; do bash -n "$f"; done
+      - name: Install test dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers>=4.40,<5" pytest
+      - name: Mandarin unit tests
+        working-directory: mandarin
+        run: python -m pytest -q tests
