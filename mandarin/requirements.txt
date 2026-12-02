@@ -1,0 +1,27 @@
+# Runtime and evaluation dependencies
+# Install a CPU/CUDA-appropriate PyTorch build separately:
+# https://pytorch.org/get-started/locally/
+# For exact server reproduction, use a tested lock file matched to your
+# Python and CUDA environment; this file is a minimal, unpinned base.
+
+accelerate>=0.27
+edge-tts
+editdistance
+jiwer
+librosa>=0.10
+numpy<2
+ollama
+opencv-python-headless>=4.8,<4.12
+opencc-python-reimplemented
+pandas
+peft>=0.10,<1
+plotly
+psutil
+reportlab
+scikit-learn
+scipy
+sentencepiece
+soundfile
+streamlit
+streamlit-option-menu
+transformers>=4.40,<5
